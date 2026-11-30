@@ -35,7 +35,7 @@ h1{margin:0;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.25}
 @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
-video{width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;display:block}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;display:block}.vw{position:relative;display:block}.vw video{display:block}.pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.5);cursor:pointer;display:grid;place-items:center;padding:0}.pbtn::before{content:"";border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff;margin-left:3px}.pbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.vw.on .pbtn{display:none}
 figcaption{font-size:14px;font-weight:700;line-height:1.4}
 figcaption small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .ep{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:900;margin-right:4px}
@@ -78,6 +78,14 @@ figcaption small{display:block;font-weight:400;color:var(--muted);font-size:13px
     en:{h:"AI Investigative Shorts — all episodes",sub:S.length+" short videos (in Korean) by the Joint Committee against Social Dismissal (KCTU·FKTU members), all on one screen. Please watch and share.",ep:function(n){return "Ep. "+(+n)},share:"Copy link to this page",home:"Back to the sit-in page",back:"← Back to the Jeong-dong sit-in page",note:"Episodes 1, 2, 7 and 8 will be added once confirmed. Disputed facts are presented as one side’s claims; names and personal data are hidden. Satirical current-affairs content.",ok:"Copied",title:"AI Investigative Shorts | Jeong-dong single-rope sit-in"},
     zh:{h:"AI 时事揭露短视频合集",sub:"“社会性解雇共同对策委员会”（韩国两大工会会员）制作的 "+S.length+" 集短视频（韩语），集中在一个页面。欢迎观看并分享。",ep:function(n){return "第"+(+n)+"集"},share:"复制本页链接",home:"查看全部抗争消息",back:"← 返回贞洞高空单绳静坐页面",note:"第1、2、7、8集确认后补上。有争议的事实以当事人一方的主张呈现，姓名与个人信息已遮挡。讽刺时事内容。",ok:"已复制",title:"AI 时事揭露短视频合集 | 贞洞高空单绳静坐"}
   };
+  function wrapPlay(v,lab){
+  if(!v||v.dataset.wp)return;v.dataset.wp="1";v.controls=false;
+  var w=document.createElement("div");w.className="vw";v.parentNode.insertBefore(w,v);w.appendChild(v);
+  var b=document.createElement("button");b.type="button";b.className="pbtn";b.setAttribute("aria-label",lab||v.getAttribute("aria-label")||"play");w.appendChild(b);
+  function go(){if(w.classList.contains("on"))return;w.classList.add("on");v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  b.addEventListener("click",function(e){e.stopPropagation();go();});
+  v.addEventListener("click",go);
+}
   var grid=document.getElementById("grid"), cur="ko", vids=[];
   S.forEach(function(s){
     var fg=document.createElement("figure"), v=document.createElement("video");
@@ -85,7 +93,7 @@ figcaption small{display:block;font-weight:400;color:var(--muted);font-size:13px
     v.addEventListener("play",function(){vids.forEach(function(o){if(o!==v)try{o.pause()}catch(e){}})});
     v.addEventListener("error",function(){if(v.dataset.blob)return;v.dataset.blob="1";fetch(v.getAttribute("src")).then(function(r){return r.blob()}).then(function(b){v.src=URL.createObjectURL(b);v.load();}).catch(function(){});});
     vids.push(v);
-    var c=document.createElement("figcaption");fg.appendChild(v);fg.appendChild(c);grid.appendChild(fg);s.cap=c;s.v=v;
+    var c=document.createElement("figcaption");fg.appendChild(v);fg.appendChild(c);try{wrapPlay(v)}catch(e){v.controls=true}grid.appendChild(fg);s.cap=c;s.v=v;
   });
   function show(l){
     if(!T[l])l="ko";cur=l;var t=T[l];
@@ -95,7 +103,7 @@ figcaption small{display:block;font-weight:400;color:var(--muted);font-size:13px
     document.querySelector("[data-share]").textContent=t.share;
     document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
     var hh=l==="ko"?"":"#"+l;document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.href="index.html"+hh});
-    S.forEach(function(s){var x=s[1][l];s.cap.innerHTML="";var ep=document.createElement("span");ep.className="ep";ep.textContent=t.ep(s[0]);var sm=document.createElement("small");sm.textContent=x[1];s.cap.appendChild(ep);s.cap.appendChild(document.createTextNode(x[0]));s.cap.appendChild(sm);s.v.setAttribute("aria-label",t.ep(s[0])+" · "+x[0]);});
+    S.forEach(function(s){var x=s[1][l];s.cap.innerHTML="";var ep=document.createElement("span");ep.className="ep";ep.textContent=t.ep(s[0]);var sm=document.createElement("small");sm.textContent=x[1];s.cap.appendChild(ep);s.cap.appendChild(document.createTextNode(x[0]));s.cap.appendChild(sm);s.v.setAttribute("aria-label",t.ep(s[0])+" · "+x[0]);var pb=s.v.parentNode.querySelector(".pbtn");if(pb)pb.setAttribute("aria-label",t.ep(s[0])+" · "+x[0]);});
     try{localStorage.setItem("lang",l)}catch(e){}
   }
   document.querySelectorAll(".langs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.l);if(history.replaceState)history.replaceState(null,"",b.dataset.l==="ko"?location.pathname+location.search:"#"+b.dataset.l)})});

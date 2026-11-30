@@ -7,10 +7,10 @@
 <meta property="og:site_name" content="정동 고공 외줄 밧줄농성">
 <meta property="og:title" content="밧줄 하나에 매달려 86번째 밤을 맞습니다 | 정동 고공농성 86일째">
 <meta property="og:description" content="[11.30 소식] 천막농성 99일째 · 고공 외줄 밧줄농성 86일째. 추위와 비바람을 막으려 비닐로 동여맨 천막농성장에 ‘부당해고·부당징계 긴급구제·원직복직!’ 현수막과 일수판이 그대로 서 있습니다. / 특종: 집단사직 종용 녹취록 공개 · 여러분이 글로벌 시민 언론사입니다">
-<meta property="og:image" content="https://yky1234x.github.io/jeongdong/share.jpg?v=202611300959">
+<meta property="og:image" content="https://yky1234x.github.io/jeongdong/share.jpg?v=202611301004">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yky1234x.github.io/jeongdong/share.jpg?v=202611300959">
+<meta name="twitter:image" content="https://yky1234x.github.io/jeongdong/share.jpg?v=202611301004">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
 
@@ -141,7 +141,7 @@ p{margin:0}
 .scoop .tr{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .scoop .tr p{font-size:14.5px;line-height:1.7;opacity:1}
 .scoop .tr b{color:#ff8a8a;font-weight:900}
-.shorts{display:flex;flex-direction:column;gap:10px}.shorts h2{font-size:20px;font-weight:900;margin:0}.shorts .sub{font-size:13px;color:var(--muted);margin-top:-6px}.shorts .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.shorts figure{margin:0;display:flex;flex-direction:column;gap:6px}.shorts video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}.shorts figcaption{font-size:13.5px;line-height:1.4;font-weight:700}.shorts figcaption small{display:block;font-weight:400;color:var(--muted)}.shorts .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.shorts .row figure{flex:0 0 clamp(118px,32vw,140px);scroll-snap-align:start;gap:4px}.shorts .row video{border-radius:8px}.shorts figcaption{font-size:12.5px;line-height:1.35}.shorts figcaption small{display:none}.shorts .allsh{align-self:flex-start;display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);font-weight:700;font-size:14px;text-decoration:none}.shorts .allsh:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shorts{display:flex;flex-direction:column;gap:10px}.shorts h2{font-size:20px;font-weight:900;margin:0}.shorts .sub{font-size:13px;color:var(--muted);margin-top:-6px}.shorts .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.shorts figure{margin:0;display:flex;flex-direction:column;gap:6px}.shorts video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}.shorts figcaption{font-size:13.5px;line-height:1.4;font-weight:700}.shorts figcaption small{display:block;font-weight:400;color:var(--muted)}.shorts .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.shorts .row figure{flex:0 0 clamp(118px,32vw,140px);scroll-snap-align:start;gap:4px}.shorts .row video{border-radius:8px}.vw{position:relative;display:block}.vw video{display:block}.pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.5);cursor:pointer;display:grid;place-items:center;padding:0}.pbtn::before{content:"";border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff;margin-left:3px}.pbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.vw.on .pbtn{display:none}.shorts figcaption{font-size:12.5px;line-height:1.35}.shorts figcaption small{display:none}.shorts .allsh{align-self:flex-start;display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);font-weight:700;font-size:14px;text-decoration:none}.shorts .allsh:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .log{display:flex;flex-direction:column;gap:10px}
 .log h2{font-size:20px;font-weight:900;margin:0}
 .log .sub{font-size:13px;color:var(--muted);margin-top:-6px}
@@ -574,4 +574,19 @@ footer strong{color:var(--fg);display:block;font-size:15px}
 })();
 </script>
 
+<script>
+(function(){
+  // 쇼츠: 작은 카드에서는 기본 재생 버튼 대신 작은 재생 버튼을 보여 주고, 누르면 재생
+  function wrapPlay(v,lab){
+  if(!v||v.dataset.wp)return;v.dataset.wp="1";v.controls=false;
+  var w=document.createElement("div");w.className="vw";v.parentNode.insertBefore(w,v);w.appendChild(v);
+  var b=document.createElement("button");b.type="button";b.className="pbtn";b.setAttribute("aria-label",lab||v.getAttribute("aria-label")||"play");w.appendChild(b);
+  function go(){if(w.classList.contains("on"))return;w.classList.add("on");v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  b.addEventListener("click",function(e){e.stopPropagation();go();});
+  v.addEventListener("click",go);
+}
+  document.querySelectorAll(".shorts video").forEach(function(v){try{wrapPlay(v)}catch(e){v.controls=true}});
+  document.querySelectorAll(".shorts video").forEach(function(v){v.addEventListener("play",function(){document.querySelectorAll(".shorts video").forEach(function(o){if(o!==v)try{o.pause()}catch(e){}})})});
+})();
+</script>
 </body></html>
