@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 시사고발 쇼츠 모아보기 | 정동 고공 외줄 밧줄농성</title>
+<meta name="description" content="민주노총·한국노총 사회적해고 공대위가 만드는 AI 시사고발 쇼츠를 한 화면에서 모두 볼 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 시사고발 쇼츠 모아보기 | 정동 고공 외줄 밧줄농성">
+<meta property="og:description" content="고발 쇼츠 전편을 한 화면에서. 보고 널리 공유해 주세요.">
+<meta property="og:image" content="https://yky1234x.github.io/jeongdong/short_12.jpg">
+<meta property="og:url" content="https://yky1234x.github.io/jeongdong/shorts.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#f7f4f4;--surface:#fff;--fg:#1b1617;--muted:#6b5f61;--line:#e4dcdd;--red:#c8102e;--gold:#b8860b;
+  --f:"Noto Sans KR","Noto Sans SC","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151112;--surface:#1f1a1b;--fg:#f3eeee;--muted:#b3a6a8;--line:#352c2e;--red:#e0304a;--gold:#e3b341;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151112;--surface:#1f1a1b;--fg:#f3eeee;--muted:#b3a6a8;--line:#352c2e;--red:#e0304a;--gold:#e3b341;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+[lang="zh"]{font-family:"Noto Sans SC",var(--f);word-break:normal}
+.band{background:var(--red);color:#fff}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band .wrap{padding-block:14px;display:flex;flex-direction:column;gap:10px}
+.band a{color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.band a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.langs{display:flex;gap:8px;flex-wrap:wrap}
+.langs button{font:inherit;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--red)}
+main .wrap{padding-block:20px 40px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.25}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;display:block}
+figcaption{font-size:14px;font-weight:700;line-height:1.4}
+figcaption small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.ep{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:900;margin-right:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:900;font-size:15px;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.btn.alt{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.note{font-size:13px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <a href="index.html" data-back>← 정동 고공 외줄 밧줄농성 페이지로</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-l="ko" aria-pressed="true">한국어</button>
+    <button type="button" data-l="en" aria-pressed="false">English</button>
+    <button type="button" data-l="zh" aria-pressed="false">中文</button>
+  </div>
+</div></header>
+<main><div class="wrap">
+  <h1 data-t="h"></h1>
+  <p class="sub" data-t="sub"></p>
+  <div class="acts"><button class="btn" type="button" data-share></button><a class="btn alt" href="index.html" data-t="home"></a></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-t="note"></p>
+</div></main>
+<script>
+(function(){
+  var S=[
+    ["12",{ko:["문이 두 개, 둘 다 잠겼다","노동청 “5인 미만”, 노동위 “사용자는 서울지부”"],en:["Two doors, both locked","Labor office: “under 5 employees”; commission: “the branch is the employer”"],zh:["两扇门，都锁着","劳动厅：“未满5人”；劳动委员会：“雇主是首尔支部”"]}],
+    ["11",{ko:["증거를 냈더니, 해고 사유","“기밀 유출”이라는 해고 사유를 따져 봅니다"],en:["She filed evidence — it became grounds for dismissal","Examining the “leak” charge"],zh:["提交证据，却成了解雇理由","检视“泄露机密”这一理由"]}],
+    ["10",{ko:["같은 노조, 두 개의 잣대","남의 괴롭힘은 고발하고, 안의 괴롭힘은?"],en:["One union, two standards","Speaking out on others’ harassment — and inside?"],zh:["同一个工会，两把尺子","揭发别人的职场霸凌，那自己内部呢？"]}],
+    ["09",{ko:["함계남 1탄","함계남 동지는 왜 농성장에 있나"],en:["Ham Gye-nam, part 1","Why she is at the sit-in"],zh:["Ham Gye-nam（함계남）第1集","她为什么在抗争现场"]}],
+    ["06",{ko:["나라 밖 한 사람, 사대문 안 한 사람","나라 밖 국민은 지켜냈다, 사대문 안 국민은?"],en:["One person abroad, one in Seoul","One was protected abroad — what about the one in Seoul?"],zh:["国外一人，首尔城内一人","国外的国民得到了保护，首尔城内的呢？"]}],
+    ["05",{ko:["공개된 녹음 속 “사직 종용”","녹취로 보는 사직 종용 현장"],en:["The recording: pressure to resign","What the released recording shows"],zh:["公开录音中的“劝退”","通过录音看劝退现场"]}],
+    ["04",{ko:["하늘에 오른 노동자, 노총은?","2023 광양 한국노총, 2026 정동 민주노총"],en:["Workers on high — what did the union do?","2023 Gwangyang (FKTU), 2026 Jeongdong (KCTU)"],zh:["登上高空的劳动者，工会做了什么？","2023 光阳（韩国劳总），2026 贞洞（民主劳总）"]}],
+    ["03",{ko:["2026년, 또 하늘에 올랐다","세종호텔·택시·현대중공업·한화오션"],en:["2026: workers climb up again","Sejong Hotel, taxi, Hyundai Heavy, Hanwha Ocean"],zh:["2026年，又登上了高空","世宗酒店·出租车·现代重工·韩华海洋"]}]
+  ];
+  var T={
+    ko:{h:"AI 시사고발 쇼츠 모아보기",sub:"민주노총·한국노총 사회적해고 공대위가 만드는 고발 쇼츠 "+S.length+"편을 한 화면에 모았습니다. 보고 널리 공유해 주세요.",ep:function(n){return +n+"탄"},share:"이 페이지 링크 복사",home:"농성 소식 전체 보기",back:"← 정동 고공 외줄 밧줄농성 페이지로",note:"※ 1·2·7·8탄은 확인되는 대로 추가합니다. 다툼이 있는 사실은 당사자 측 주장으로 소개하며, 실명과 개인정보는 가렸습니다. 풍자 시사 콘텐츠입니다.",ok:"복사했습니다",title:"AI 시사고발 쇼츠 모아보기 | 정동 고공 외줄 밧줄농성"},
+    en:{h:"AI Investigative Shorts — all episodes",sub:S.length+" short videos (in Korean) by the Joint Committee against Social Dismissal (KCTU·FKTU members), all on one screen. Please watch and share.",ep:function(n){return "Ep. "+(+n)},share:"Copy link to this page",home:"Back to the sit-in page",back:"← Back to the Jeong-dong sit-in page",note:"Episodes 1, 2, 7 and 8 will be added once confirmed. Disputed facts are presented as one side’s claims; names and personal data are hidden. Satirical current-affairs content.",ok:"Copied",title:"AI Investigative Shorts | Jeong-dong single-rope sit-in"},
+    zh:{h:"AI 时事揭露短视频合集",sub:"“社会性解雇共同对策委员会”（韩国两大工会会员）制作的 "+S.length+" 集短视频（韩语），集中在一个页面。欢迎观看并分享。",ep:function(n){return "第"+(+n)+"集"},share:"复制本页链接",home:"查看全部抗争消息",back:"← 返回贞洞高空单绳静坐页面",note:"第1、2、7、8集确认后补上。有争议的事实以当事人一方的主张呈现，姓名与个人信息已遮挡。讽刺时事内容。",ok:"已复制",title:"AI 时事揭露短视频合集 | 贞洞高空单绳静坐"}
+  };
+  var grid=document.getElementById("grid"), cur="ko", vids=[];
+  S.forEach(function(s){
+    var fg=document.createElement("figure"), v=document.createElement("video");
+    v.controls=true;v.setAttribute("playsinline","");v.preload="none";v.poster="short_"+s[0]+".jpg";v.src="short_"+s[0]+".mp4";
+    v.addEventListener("play",function(){vids.forEach(function(o){if(o!==v)try{o.pause()}catch(e){}})});
+    v.addEventListener("error",function(){if(v.dataset.blob)return;v.dataset.blob="1";fetch(v.getAttribute("src")).then(function(r){return r.blob()}).then(function(b){v.src=URL.createObjectURL(b);v.load();}).catch(function(){});});
+    vids.push(v);
+    var c=document.createElement("figcaption");fg.appendChild(v);fg.appendChild(c);grid.appendChild(fg);s.cap=c;s.v=v;
+  });
+  function show(l){
+    if(!T[l])l="ko";cur=l;var t=T[l];
+    document.documentElement.lang=l;document.title=t.title;
+    document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]});
+    document.querySelector("[data-back]").textContent=t.back;
+    document.querySelector("[data-share]").textContent=t.share;
+    document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
+    var hh=l==="ko"?"":"#"+l;document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.href="index.html"+hh});
+    S.forEach(function(s){var x=s[1][l];s.cap.innerHTML="";var ep=document.createElement("span");ep.className="ep";ep.textContent=t.ep(s[0]);var sm=document.createElement("small");sm.textContent=x[1];s.cap.appendChild(ep);s.cap.appendChild(document.createTextNode(x[0]));s.cap.appendChild(sm);s.v.setAttribute("aria-label",t.ep(s[0])+" · "+x[0]);});
+    try{localStorage.setItem("lang",l)}catch(e){}
+  }
+  document.querySelectorAll(".langs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.l);if(history.replaceState)history.replaceState(null,"",b.dataset.l==="ko"?location.pathname+location.search:"#"+b.dataset.l)})});
+  var h=(location.hash||"").slice(1),saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+  var nav=(navigator.language||"ko").slice(0,2).toLowerCase();
+  show(T[h]?h:(saved&&T[saved]?saved:(T[nav]?nav:"ko")));
+  var sb=document.querySelector("[data-share]");
+  sb.addEventListener("click",function(){
+    var url="https://yky1234x.github.io/jeongdong/shorts.html"+(cur==="ko"?"":"#"+cur), lab=sb.textContent;
+    var done=function(){sb.textContent=T[cur].ok;setTimeout(function(){sb.textContent=lab},1800)};
+    try{navigator.clipboard.writeText(url).then(done,function(){prompt("",url)})}catch(e){prompt("",url)}
+  });
+})();
+</script>
+</body>
+</html>
